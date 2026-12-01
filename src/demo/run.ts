@@ -20,8 +20,13 @@ const products = [
 const sampleQueries = ["keyboard", "hub"];
 const newQuery = "desk lamp";
 
-export async function runDemo(runtimePath: string, log: (line: string) => void = console.log): Promise<void> {
-  const requestQueries: string[] = [];
+type Search = (query: string) => Promise<string>;
+
+async function withDemo<T>(
+  runtimePath: string,
+  log: (line: string) => void,
+  use: (search: Search) => Promise<T>,
+): Promise<T> {
   const server = createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     if (req.method !== "GET" || url.pathname !== "/api/products") {
@@ -29,7 +34,6 @@ export async function runDemo(runtimePath: string, log: (line: string) => void =
       return;
     }
     const query = (url.searchParams.get("q") ?? "").toLowerCase();
-    requestQueries.push(query);
     const results = products.filter((product) => product.name.toLowerCase().includes(query));
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ results }));
   });
@@ -94,16 +98,18 @@ export async function runDemo(runtimePath: string, log: (line: string) => void =
       if (tools.length !== 1 || tools[0]?.name !== "search_products") {
         throw new Error("The generated MCP server did not advertise search_products.");
       }
-      log(`4/4 Call search_products with new input: "${newQuery}".`);
-      const response = await client.callTool({ name: "search_products", arguments: { q: newQuery } }, undefined, { timeout: 10000 });
-      const content = Array.isArray(response.content) ? response.content : [];
-      const output = content.map((entry) => entry.type === "text" ? entry.text : "").join("\n");
-      if (response.isError || !output.includes("Desk Lamp") || !requestQueries.includes(newQuery)) {
-        throw new Error("The MCP response did not match a real search request to the demo shop.");
-      }
-      log(output);
-      log("\nSuccess: a verified MCP tool handled a new input without a browser, login, or model API key.");
-      log("The sample site and generated server are temporary; both stop when the demo finishes.");
+      return await use(async (query) => {
+        const response = await client.callTool(
+          { name: "search_products", arguments: { q: query } },
+          undefined, { timeout: 10000 },
+        );
+        const content = Array.isArray(response.content) ? response.content : [];
+        const output = content.map((entry) => entry.type === "text" ? entry.text : "").join("\n");
+        if (response.isError || !output.startsWith("HTTP 200\n")) {
+          throw new Error("The generated MCP tool did not return a successful search.");
+        }
+        return output;
+      });
     } finally {
       await transport.close();
     }
@@ -117,4 +123,20 @@ export async function runDemo(runtimePath: string, log: (line: string) => void =
       await rm(dir, { recursive: true, force: true });
     }
   }
+}
+
+export async function runDemo(runtimePath: string, log: (line: string) => void = console.log): Promise<void> {
+  await withDemo(runtimePath, log, async (search) => {
+    log(`4/4 Call search_products with new input: "${newQuery}".`);
+    const output = await search(newQuery);
+    if (!output.includes("Desk Lamp")) throw new Error("The demo search did not return Desk Lamp.");
+    log(output);
+    log("\nSuccess: a verified MCP tool handled a new input without a browser, login, or model API key.");
+    log("The sample site and generated server are temporary; both stop when the demo finishes.");
+  });
+}
+
+export async function runWebDemo(runtimePath: string): Promise<void> {
+  const { serveDemo } = await import("./web.js");
+  await withDemo(runtimePath, console.log, serveDemo);
 }

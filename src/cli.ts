@@ -37,10 +37,12 @@ const program = new Command()
 
 program
   .command("demo")
-  .description("Try a verified MCP tool locally without a browser, login, or API key")
-  .action(async () => {
-    const { runDemo } = await import("./demo/run.js");
-    await runDemo(fileURLToPath(new URL("./runtime/server.mjs", import.meta.url)));
+  .description("Try a verified MCP tool locally without a login or API key")
+  .option("--web", "start an interactive, loopback-only web preview")
+  .action(async ({ web }: { web?: boolean }) => {
+    const { runDemo, runWebDemo } = await import("./demo/run.js");
+    const runtimePath = fileURLToPath(new URL("./runtime/server.mjs", import.meta.url));
+    await (web ? runWebDemo : runDemo)(runtimePath);
   });
 
 program

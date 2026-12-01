@@ -15,12 +15,16 @@ out/
 
 ## `demo`
 
-Run `npx site2api demo` to try the pipeline without Chrome, an account, an
+From a built source checkout, run `node dist/cli.js demo` to try the pipeline without Chrome, an account, an
 external model API, or a separate MCP client. It starts a shop on the loopback
 interface, samples two real local HTTP responses, verifies the read operation,
 and calls the generated stdio MCP server with a query not in the samples. This
 does not run the browser recorder or use your own credentials. The demo server
 and temporary files stop and are removed when the command finishes.
+
+Add `--web` to open an interactive preview at the printed loopback address. The
+page calls the same real MCP tool with your query and shows its response.
+The preview does not listen on public interfaces. Stop it with Ctrl+C.
 
 
 ## `run <url>`

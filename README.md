@@ -4,40 +4,35 @@
 
 <h1 align="center">site2api</h1>
 
-<p align="center"><b>Turn the web apps you use into MCP tools your agent can call.</b><br>
-Record a web workflow once. Give your agent a tested tool it can call without opening the browser again.</p>
+<p align="center"><b>Record a web workflow once. Call it as an MCP tool without a browser.</b><br>
+Turn the JSON or GraphQL requests behind a workflow into a tested tool for your agent.</p>
 
 <p align="center">
-  <a href="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml"><img src="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d4aff" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white" alt="Node 22.12+">
-  <img src="https://img.shields.io/badge/MCP-server-1c2030" alt="MCP">
-  <img src="https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-1c2030" alt="Agent Skills">
+  <img src="docs/assets/live-tool-proof.svg" width="600" alt="The demo samples keyboard and hub searches, verifies search_products, then calls the generated MCP tool with desk lamp and gets HTTP 200 and Desk Lamp.">
 </p>
 
-## Try the local demo
+<p align="center"><a href="#see-it-work">See it work</a> · <a href="#quick-start">Use it on your app</a> · <a href="docs/how-it-works.md">How it works</a></p>
 
-No browser, account, API key, or MCP client setup needed. With Node.js 22.12+:
+## See it work
+
+Two searches on a sample shop, `keyboard` and `hub`, become one read-only tool. The generated MCP server takes a search that wasn't in either sample, **`desk lamp`**, and returns **Desk Lamp**. The card above summarizes a real run.
+
+<details>
+<summary>Reproduce locally (development branch)</summary>
+
+With Node.js 22.12+ and pnpm, run from this checkout:
 
 ```bash
-npx site2api demo
+pnpm install --frozen-lockfile
+pnpm build
+node dist/cli.js demo --web
 ```
 
-The demo starts a tiny local shop, samples two live search requests, verifies
-one read-only MCP tool, and runs the generated MCP server in a separate Node
-process. It then searches for **desk lamp**, which wasn't in either sample.
-It builds a sample request history from those real responses; it does not
-open a browser or replay prerecorded output. Both the shop and MCP server stop when the demo finishes, and temporary files are removed.
+Open the printed address to change the search and inspect the real MCP response. The preview uses only the synthetic shop. No login or API key needed. It isn't hosted publicly yet. Omit `--web` for the terminal-only demo.
 
-From a source checkout, build first and run `node dist/cli.js demo`.
+</details>
 
-## Why site2api
-
-Many web apps have no public API for the actions you need, even though their own frontends make JSON or GraphQL requests. An agent can navigate the UI repeatedly, but that makes each task depend on browser interaction.
-
-site2api records those requests while you use the app. It identifies operations, infers input schemas and where values such as item IDs come from, then generates a local MCP server. Before generation, it calls eligible read operations against the live site and reports which responses match the recording.
-
-**Best fit:** Web apps that use JSON or GraphQL APIs, including dashboards, internal tools you are authorized to use, and search interfaces. HTML-only sites and sites that block ordinary browser access are not a fit.
+**Best fit:** Authorized workflows in dashboards, internal tools, and search interfaces that use JSON or GraphQL. Not for HTML-only sites or sites that block ordinary browser access.
 
 ## Quick start
 

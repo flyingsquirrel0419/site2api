@@ -10,6 +10,7 @@ how under **Changed**. [Versioning](docs/versioning.md) has the details.
 ### Added
 
 - Add a no-login local demo that verifies and calls a generated read-only MCP tool with an unseen query.
+- Add an interactive loopback-only web preview for the generated MCP tool.
 
 ## [1.0.0] - 2026-10-22
 

@@ -26,3 +26,40 @@ it("runs the no-login CLI demo through verification and a real MCP call", async 
   expect(stdout).not.toContain("unused-demo");
   expect(stdout).toContain("Success:");
 }, 20_000);
+
+it("lets the web preview submit new inputs to the generated server", async () => {
+  const { spawn } = await import("node:child_process");
+  const { once } = await import("node:events");
+  const { createInterface } = await import("node:readline");
+  const child = spawn(process.execPath, [cli, "demo", "--web"], {
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const exit = once(child, "close");
+  try {
+    let base = "";
+    for await (const line of createInterface({ input: child.stdout })) {
+      const match = /^Web demo: (http:\/\/127\.0\.0\.1:\d+\/) /.exec(line);
+      if (match) {
+        base = match[1]!;
+        break;
+      }
+    }
+    expect(base).toMatch(/^http:/);
+    const get = (path: string, options?: RequestInit) =>
+      fetch(new URL(path, base), { ...options, signal: AbortSignal.timeout(5000) });
+    const page = await get("/");
+    expect(page.headers.get("content-security-policy")).toContain("script-src 'self'");
+    expect(await page.text()).toContain("Call MCP tool");
+    expect((await get("/demo.js")).status).toBe(200);
+    expect((await get("/search?q=")).status).toBe(400);
+    expect((await get("/search?q=lamp", { method: "POST" })).status).toBe(405);
+    expect((await get("/search?q=lamp", { headers: { "sec-fetch-site": "cross-site" } })).status).toBe(403);
+    const lamp = await get("/search?q=desk+lamp");
+    expect(await lamp.json()).toEqual({ status: "HTTP 200", results: [{ id: 3, name: "Desk Lamp", price: 34 }] });
+    const none = await get("/search?q=unlisted");
+    expect(await none.json()).toEqual({ status: "HTTP 200", results: [] });
+  } finally {
+    child.kill("SIGTERM");
+    expect(await exit).toEqual([0, null]);
+  }
+}, 20_000);

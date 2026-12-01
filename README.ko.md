@@ -4,40 +4,35 @@
 
 <h1 align="center">site2api</h1>
 
-<p align="center"><b>사용 중인 웹앱을 에이전트가 호출할 수 있는 MCP 도구로 만드세요.</b><br>
-몇 가지 동작을 기록하고 로컬 MCP 서버를 생성한 뒤, 읽기 도구를 실제 사이트에서 검증합니다.</p>
+<p align="center"><b>웹앱 동작은 한 번 기록하고, 에이전트는 브라우저 없이 다시 호출하세요.</b><br>
+JSON·GraphQL 요청을 검증해 재사용할 수 있는 MCP 도구로 바꿉니다.</p>
 
 <p align="center">
-  <a href="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml"><img src="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d4aff" alt="MIT 라이선스"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white" alt="Node 22.12+">
-  <img src="https://img.shields.io/badge/MCP-server-1c2030" alt="MCP">
-  <img src="https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-1c2030" alt="Agent Skills">
+  <img src="docs/assets/live-tool-proof.svg" width="600" alt="keyboard와 hub를 샘플로 사용해 검색 도구를 검증했습니다. 새 입력 desk lamp로 실제 MCP 호출을 하자 HTTP 200과 Desk Lamp가 반환됐습니다.">
 </p>
 
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="기록한 웹앱의 요청이 에이전트에 연결되는 MCP 도구 세 개로 변하는 모습" width="860">
-  <br><sub>브라우저 요청에서 호출 가능한 도구까지. <a href="docs/assets/demo.mp4">고화질 영상 보기</a>.</sub>
-</p>
+<p align="center"><a href="#동작-한눈에-보기">데모 보기</a> · <a href="#빠른-시작">내 웹앱에 적용</a> · <a href="docs/how-it-works.md">작동 원리</a></p>
 
-## 로그인 없이 로컬 데모 체험
+## 동작 한눈에 보기
 
-Node.js 22.12 이상에서 다음 명령을 실행해 보세요.
+샘플 쇼핑몰에서 `keyboard`와 `hub`를 검색해 읽기 전용 도구를 만들었습니다. 생성된 MCP 서버에 처음 보는 입력인 **`desk lamp`**를 보내니 **Desk Lamp**가 나왔습니다. 위 그림은 이 실제 실행 결과를 요약한 것입니다.
+
+<details>
+<summary>로컬에서 재현하기 (개발 브랜치)</summary>
+
+Node.js 22.12 이상과 pnpm이 필요합니다. 이 브랜치를 받은 뒤:
 
 ```bash
-npx site2api demo
+pnpm install --frozen-lockfile
+pnpm build
+node dist/cli.js demo --web
 ```
 
-내 컴퓨터에서 샘플 쇼핑몰이 잠깐 열리고, 읽기 도구를 만든 뒤 처음 기록하지 않았던 검색어를 실제 MCP 서버로 호출합니다. 크롬, 로그인, API 키가 필요 없습니다. 데모가 끝나면 서버와 임시 파일이 정리됩니다. 소스에서 실행할 때는 빌드한 뒤 `node dist/cli.js demo`를 사용하세요.
+출력된 주소를 열면 검색어를 바꾸고 실제 MCP 응답을 볼 수 있습니다. 샘플 쇼핑몰만 사용하며, 로그인이나 API 키는 필요하지 않습니다. 공개 데모 URL은 아직 없습니다. 터미널에서 결과만 보려면 `--web`을 빼세요.
 
+</details>
 
-## 왜 site2api인가요?
-
-많은 웹앱은 자체 프런트엔드에서 JSON이나 GraphQL API를 호출하지만, 필요한 기능을 위한 공개 API는 제공하지 않습니다. 에이전트가 매번 브라우저를 조작할 수도 있지만, 그러면 작업마다 화면 동작에 의존하게 됩니다.
-
-site2api는 사용자가 웹앱을 이용하는 동안 그 요청을 기록합니다. 작업과 입력 형식을 파악하고 주문 ID 같은 값의 출처를 추적한 다음 로컬 MCP 서버를 생성합니다. 생성 전에 읽기 작업을 실제 사이트에 호출해 기록된 응답과 일치하는지 확인합니다.
-
-**잘 맞는 대상:** JSON 또는 GraphQL API를 사용하는 웹앱, 대시보드, 사용 권한이 있는 사내 도구, 검색 화면. HTML만 반환하는 사이트나 일반 브라우저 접근을 차단하는 사이트에는 적합하지 않습니다.
+**잘 맞는 대상:** 사용 권한이 있고, JSON·GraphQL 요청을 쓰는 대시보드, 사내 도구, 검색 화면입니다. HTML만 반환하는 사이트나 접근이 차단된 사이트에는 적합하지 않습니다.
 
 ## 빠른 시작
 

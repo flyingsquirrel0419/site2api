@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" width="600" height="238" role="img" aria-labelledby="title description">
+  <title id="title">One new input, one live MCP call</title>
+  <desc id="description">The sample shop was searched for keyboard and hub. The verified MCP tool searches for desk lamp and returns Desk Lamp with HTTP 200.</desc>
+  <rect x="1" y="1" width="598" height="236" rx="17" fill="#101713" stroke="#406352" stroke-width="2"/>
+  <path d="M18 49H582" fill="none" stroke="#344c3e"/>
+  <g font-family="monospace" font-weight="bold">
+    <text x="26" y="32" fill="#9bf5bf" font-size="17" letter-spacing="1">SITE2API / LIVE PROOF</text>
+    <text x="575" y="32" fill="#baccc2" font-size="14" text-anchor="end">LOCAL DEMO</text>
+  </g>
+  <g font-family="monospace" font-size="21">
+    <text x="26" y="85" fill="#baccc2">Samples: keyboard, hub</text>
+    <text x="26" y="121" fill="#9bf5bf">PASS search_products</text>
+    <text x="26" y="157" fill="#edf7f1">New input: "desk lamp"</text>
+  </g>
+  <rect x="25" y="177" width="550" height="42" rx="7" fill="#1b3024"/>
+  <text x="40" y="205" fill="#d6ffe5" font-family="monospace" font-weight="bold" font-size="22">HTTP 200 · Desk Lamp</text>
+</svg>
