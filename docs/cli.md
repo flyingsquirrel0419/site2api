@@ -13,6 +13,16 @@ out/
 └── .site2api/            secrets.json (salted hashes only), source.json, capture.har (from `record`)
 ```
 
+## `demo`
+
+Run `npx site2api demo` to try the pipeline without Chrome, an account, an
+external model API, or a separate MCP client. It starts a shop on the loopback
+interface, samples two real local HTTP responses, verifies the read operation,
+and calls the generated stdio MCP server with a query not in the samples. This
+does not run the browser recorder or use your own credentials. The demo server
+and temporary files stop and are removed when the command finishes.
+
+
 ## `run <url>`
 
 Record → analyze → annotate (when an LLM is configured) → verify → generate, in one go. Verify uses

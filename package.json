@@ -1,7 +1,7 @@
 {
   "name": "site2api",
   "version": "1.0.0",
-  "description": "Turn any website you use into a verified MCP server — in one command.",
+  "description": "Turn recorded web workflows into tested MCP tools that can run without a browser.",
   "type": "module",
   "license": "MIT",
   "repository": {

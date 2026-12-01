@@ -7,6 +7,10 @@ how under **Changed**. [Versioning](docs/versioning.md) has the details.
 
 ## [Unreleased]
 
+### Added
+
+- Add a no-login local demo that verifies and calls a generated read-only MCP tool with an unseen query.
+
 ## [1.0.0] - 2026-10-22
 
 The first public version.

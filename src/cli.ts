@@ -32,8 +32,16 @@ declare const __SITE2API_VERSION__: string;
 
 const program = new Command()
   .name("site2api")
-  .description("Turn any website you use into a verified MCP server.")
+  .description("Record a web workflow and turn it into a tested MCP tool.")
   .version(__SITE2API_VERSION__);
+
+program
+  .command("demo")
+  .description("Try a verified MCP tool locally without a browser, login, or API key")
+  .action(async () => {
+    const { runDemo } = await import("./demo/run.js");
+    await runDemo(fileURLToPath(new URL("./runtime/server.mjs", import.meta.url)));
+  });
 
 program
   .command("from-har")

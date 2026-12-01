@@ -5,7 +5,7 @@
 <h1 align="center">site2api</h1>
 
 <p align="center"><b>Turn the web apps you use into MCP tools your agent can call.</b><br>
-Record a few actions, generate a local MCP server, and check its read tools against the live site.</p>
+Record a web workflow once. Give your agent a tested tool it can call without opening the browser again.</p>
 
 <p align="center">
   <a href="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml"><img src="https://github.com/flyingsquirrel0419/site2api/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -15,10 +15,21 @@ Record a few actions, generate a local MCP server, and check its read tools agai
   <img src="https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-1c2030" alt="Agent Skills">
 </p>
 
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="A recorded web app becomes three MCP tools connected to an agent" width="860">
-  <br><sub>From browser requests to callable tools. <a href="docs/assets/demo.mp4">Watch the HD video</a>.</sub>
-</p>
+## Try the local demo
+
+No browser, account, API key, or MCP client setup needed. With Node.js 22.12+:
+
+```bash
+npx site2api demo
+```
+
+The demo starts a tiny local shop, samples two live search requests, verifies
+one read-only MCP tool, and runs the generated MCP server in a separate Node
+process. It then searches for **desk lamp**, which wasn't in either sample.
+It builds a sample request history from those real responses; it does not
+open a browser or replay prerecorded output. Both the shop and MCP server stop when the demo finishes, and temporary files are removed.
+
+From a source checkout, build first and run `node dist/cli.js demo`.
 
 ## Why site2api
 
@@ -30,7 +41,7 @@ site2api records those requests while you use the app. It identifies operations,
 
 ## Quick start
 
-Requires Node.js 22.12+ and an installed Chrome browser. If Chrome is unavailable, install Playwright Chromium once with `npx playwright install chromium`.
+Use a site and account you are authorized to access. Recording requires Node.js 22.12+ and an installed Chrome browser. If Chrome is unavailable, install Playwright Chromium once with `npx playwright install chromium`.
 
 ```bash
 npx site2api run https://app.example.com
@@ -55,6 +66,16 @@ claude mcp add app -e SITE2API_COOKIE='<Cookie header>' -- node /absolute/path/t
 ```
 
 Set only the credentials your generated `out/mcp/README.md` lists. For other clients, see [the generated server guide](docs/generated-server.md). To record without a screen, use a [capture script](docs/capture-scripts.md); you can also import a HAR from DevTools.
+
+<details>
+<summary>Illustration of the recording-to-tool flow</summary>
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="A recorded web app becomes three MCP tools connected to an agent" width="860">
+  <br><sub>From browser requests to callable tools. <a href="docs/assets/demo.mp4">Watch the HD video</a>.</sub>
+</p>
+
+</details>
 
 ### Use it with a coding agent
 

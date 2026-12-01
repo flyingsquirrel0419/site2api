@@ -13,6 +13,9 @@ export default defineConfig([
     define,
     // Optional: only `record` needs it, and it is loaded lazily.
     external: ["playwright"],
+    splitting: true,
+    noExternal: [/^@modelcontextprotocol\/sdk(?:\/|$)/],
+    banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
   },
   {
     // The generated MCP server: one self-contained file, so users never need `npm install`.
