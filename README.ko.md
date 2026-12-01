@@ -11,11 +11,11 @@ JSON·GraphQL 요청을 검증해 재사용할 수 있는 MCP 도구로 바꿉�
   <img src="docs/assets/live-tool-proof.svg" width="600" alt="keyboard와 hub를 샘플로 사용해 검색 도구를 검증했습니다. 새 입력 desk lamp로 실제 MCP 호출을 하자 HTTP 200과 Desk Lamp가 반환됐습니다.">
 </p>
 
-<p align="center"><a href="#동작-한눈에-보기">데모 보기</a> · <a href="#빠른-시작">내 웹앱에 적용</a> · <a href="docs/how-it-works.md">작동 원리</a></p>
+<p align="center"><a href="https://site2api-demo.vercel.app/"><b>라이브 데모 체험</b></a> · <a href="#빠른-시작">내 웹앱에 적용</a> · <a href="docs/how-it-works.md">작동 원리</a></p>
 
 ## 동작 한눈에 보기
 
-샘플 쇼핑몰에서 `keyboard`와 `hub`를 검색해 읽기 전용 도구를 만들었습니다. 생성된 MCP 서버에 처음 보는 입력인 **`desk lamp`**를 보내니 **Desk Lamp**가 나왔습니다. 위 그림은 이 실제 실행 결과를 요약한 것입니다.
+샘플 쇼핑몰에서 `keyboard`와 `hub`를 검색해 읽기 전용 도구를 만들었습니다. 생성된 MCP 서버에 처음 보는 입력인 **`desk lamp`**를 보내니 **Desk Lamp**가 나왔습니다. 위 그림은 실제 실행 결과를 요약한 것입니다. [브라우저에서 바로 체험](https://site2api-demo.vercel.app/)할 수 있으며 설치나 로그인이 필요하지 않습니다.
 
 <details>
 <summary>로컬에서 재현하기 (개발 브랜치)</summary>
@@ -28,7 +28,7 @@ pnpm build
 node dist/cli.js demo --web
 ```
 
-출력된 주소를 열면 검색어를 바꾸고 실제 MCP 응답을 볼 수 있습니다. 샘플 쇼핑몰만 사용하며, 로그인이나 API 키는 필요하지 않습니다. 공개 데모 URL은 아직 없습니다. 터미널에서 결과만 보려면 `--web`을 빼세요.
+출력된 주소를 열면 검색어를 바꾸고 실제 MCP 응답을 볼 수 있습니다. 샘플 쇼핑몰만 사용하며, 로그인이나 API 키는 필요하지 않습니다. 터미널에서 결과만 보려면 `--web`을 빼세요.
 
 </details>
 

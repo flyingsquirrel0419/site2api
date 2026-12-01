@@ -11,11 +11,11 @@ Turn the JSON or GraphQL requests behind a workflow into a tested tool for your 
   <img src="docs/assets/live-tool-proof.svg" width="600" alt="The demo samples keyboard and hub searches, verifies search_products, then calls the generated MCP tool with desk lamp and gets HTTP 200 and Desk Lamp.">
 </p>
 
-<p align="center"><a href="#see-it-work">See it work</a> · <a href="#quick-start">Use it on your app</a> · <a href="docs/how-it-works.md">How it works</a></p>
+<p align="center"><a href="https://site2api-demo.vercel.app/"><b>Try the live demo</b></a> · <a href="#quick-start">Use it on your app</a> · <a href="docs/how-it-works.md">How it works</a></p>
 
 ## See it work
 
-Two searches on a sample shop, `keyboard` and `hub`, become one read-only tool. The generated MCP server takes a search that wasn't in either sample, **`desk lamp`**, and returns **Desk Lamp**. The card above summarizes a real run.
+Two searches on a sample shop, `keyboard` and `hub`, become one read-only tool. The generated MCP server takes a search that wasn't in either sample, **`desk lamp`**, and returns **Desk Lamp**. The card above summarizes a real run. [Try it in your browser](https://site2api-demo.vercel.app/), no install or login required.
 
 <details>
 <summary>Reproduce locally (development branch)</summary>
@@ -28,7 +28,7 @@ pnpm build
 node dist/cli.js demo --web
 ```
 
-Open the printed address to change the search and inspect the real MCP response. The preview uses only the synthetic shop. No login or API key needed. It isn't hosted publicly yet. Omit `--web` for the terminal-only demo.
+Open the printed address to change the search and inspect the real MCP response. The preview uses only the synthetic shop. No login or API key needed. Omit `--web` for the terminal-only demo.
 
 </details>
 
