@@ -63,3 +63,21 @@ it("lets the web preview submit new inputs to the generated server", async () =>
     expect(await exit).toEqual([0, null]);
   }
 }, 20_000);
+
+it("serves the hosted demo through a real generated MCP tool", async () => {
+  const { stdout } = await exec(process.execPath, [
+    "--input-type=module", "-e",
+    `import search from "./api/search.js";
+     for (const [q, method] of [["lamp", "GET"], ["key", "GET"], ["unlisted", "GET"], ["", "GET"], ["lamp", "POST"]]) {
+       const res = await search.fetch(new Request("https://example.test/api/search?" + new URLSearchParams({ q }), { method }));
+       console.log(JSON.stringify({ status: res.status, json: await res.json() }));
+     }`,
+  ], { timeout: 20_000 });
+  expect(stdout.trim().split("\n").map((line) => JSON.parse(line))).toEqual([
+    { status: 200, json: { status: "HTTP 200", results: [{ id: 3, name: "Desk Lamp", price: 34 }] } },
+    { status: 200, json: { status: "HTTP 200", results: [{ id: 1, name: "Mechanical Keyboard", price: 59 }] } },
+    { status: 200, json: { status: "HTTP 200", results: [] } },
+    { status: 400, json: { error: "Enter a search between 1 and 80 characters." } },
+    { status: 405, json: { error: "Use GET." } },
+  ]);
+}, 25_000);

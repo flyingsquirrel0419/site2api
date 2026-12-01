@@ -4,3 +4,6 @@ out/
 *.har
 !tests/fixtures/*.har
 .DS_Store
+
+/public-demo/
+/.vercel/

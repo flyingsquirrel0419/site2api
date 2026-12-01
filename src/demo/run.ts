@@ -22,7 +22,7 @@ const newQuery = "desk lamp";
 
 type Search = (query: string) => Promise<string>;
 
-async function withDemo<T>(
+export async function withDemo<T>(
   runtimePath: string,
   log: (line: string) => void,
   use: (search: Search) => Promise<T>,

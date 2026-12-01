@@ -75,7 +75,7 @@ pre{overflow:auto;background:#0b100e;padding:9px;border-radius:5px}
 @media(max-width:480px){.steps li{padding:7px}.steps span{font-size:.61rem;letter-spacing:.04em}.steps b{font-size:.73rem}.panel{padding:11px}.tag,.panel-head span{font-size:.63rem}}
 `;
 
-export const js = `
+export const scriptFor = (endpoint: string) => `
 const form = document.querySelector('#search');
 const query = document.querySelector('#query');
 const status = document.querySelector('#status');
@@ -96,7 +96,7 @@ form.addEventListener('submit', async (event) => {
   raw.hidden = true;
   status.textContent = 'Calling search_products…';
   try {
-    const response = await fetch('/search?' + new URLSearchParams({ q }), { signal: AbortSignal.timeout(14000) });
+    const response = await fetch(${JSON.stringify(endpoint + '?')} + new URLSearchParams({ q }), { signal: AbortSignal.timeout(14000) });
     const data = await response.json();
     if (!response.ok) {
       status.textContent = data.error || 'Search failed. Try again.';
@@ -119,3 +119,5 @@ form.addEventListener('submit', async (event) => {
   }
 });
 `;
+
+export const js = scriptFor("/search");

@@ -7,7 +7,7 @@ const define = { __SITE2API_VERSION__: JSON.stringify(version) };
 
 export default defineConfig([
   {
-    entry: { cli: "src/cli.ts" },
+    entry: { cli: "src/cli.ts", hosted: "src/demo/hosted.ts" },
     format: "esm",
     target: "node22",
     define,
